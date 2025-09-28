@@ -486,7 +486,7 @@ subprojects {
 
   // Workaround for Mockito Java Agent restrictions in Java 21+
   // Starting with Java 21, the JDK restricts libraries from attaching a Java agent
-  // to their own JVM. As a result, Mockito’s inline mock maker (mockito-core)
+  // to their own JVM. As a result, Mockito's inline mock maker (mockito-core)
   // fails without explicit instrumentation, and the JVM consistently emits warnings.
   // See also: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#mockito-instrumentation
   afterEvaluate { subproject ->
@@ -1309,6 +1309,7 @@ project(':core') {
         srcDirs = []
       }
       scala {
+```gradle
         srcDirs = ["src/main/java", "src/main/scala"]
       }
     }
@@ -2980,7 +2981,7 @@ project(':streams:examples') {
     dependsOn 'copyDependantLibs'
   }
 }
-
+```
 project(':streams:upgrade-system-tests-0110') {
   base{
     archivesName = "kafka-streams-upgrade-system-tests-0110"
